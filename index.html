@@ -1,0 +1,2019 @@
+<!doctype html>
+<html lang="ru">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Gnext.kz - Мобильное приложение</title>
+  <link rel="icon" href="conka.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="conka.jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .custom-blue { background-color: #4DA6FF; }
+        .custom-blue-light { background-color: #E6F3FF; }
+        .custom-blue-hover { background-color: #3D95E6; }
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .slide-up { animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        
+        /* iPhone Pro Max 16 optimizations */
+        .mobile-container {
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .mobile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .mobile-input {
+            padding: 16px;
+            font-size: 17px;
+            border-radius: 12px;
+            border: 1.5px solid #e5e7eb;
+            width: 100%;
+            transition: all 0.2s ease;
+        }
+        
+        .mobile-input:focus {
+            border-color: #4DA6FF;
+            box-shadow: 0 0 0 3px rgba(77, 166, 255, 0.1);
+            outline: none;
+        }
+        
+        .mobile-button {
+            padding: 18px 24px;
+            font-size: 17px;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            min-height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-button:active {
+            transform: scale(0.98);
+        }
+        
+        .safe-area-top {
+            padding-top: env(safe-area-inset-top, 44px);
+        }
+        
+        .safe-area-bottom {
+            padding-bottom: calc(env(safe-area-inset-bottom, 34px) + 120px);
+        }
+        
+        .nav-active {
+            color: #4DA6FF !important;
+            background-color: #E6F3FF;
+            border-radius: 12px;
+        }
+        
+        /* Bottom navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid #f0f0f0;
+            padding: 12px 20px;
+            padding-bottom: calc(env(safe-area-inset-bottom, 34px) + 12px);
+            z-index: 50;
+        }
+        
+        .nav-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            min-width: 60px;
+        }
+        
+        .nav-button:active {
+            transform: scale(0.95);
+        }
+
+        .footer-link {
+            font-size: 12px;
+            line-height: 1.2;
+        }
+        
+        /* Status bar styling */
+        .status-bar {
+            height: env(safe-area-inset-top, 44px);
+            background: linear-gradient(135deg, #4DA6FF 0%, #3D95E6 100%);
+        }
+        
+        /* Card hover effects */
+        .hover-card {
+            transition: all 0.2s ease;
+        }
+        
+        .hover-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Typography optimizations for mobile */
+        .mobile-title {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .mobile-subtitle {
+            font-size: 17px;
+            line-height: 1.4;
+        }
+        
+        .mobile-body {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .mobile-caption {
+            font-size: 14px;
+            line-height: 1.3;
+        }
+        
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        /* Haptic feedback simulation */
+        .haptic:active {
+            animation: hapticFeedback 0.1s ease;
+        }
+        
+        @keyframes hapticFeedback {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.98); }
+            100% { transform: scale(1); }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50 min-h-screen"><!-- Status Bar -->
+  <div class="status-bar"></div><!-- Mobile Header -->
+  <header class="bg-white border-b border-gray-100 sticky top-0 z-40" style="top: env(safe-area-inset-top, 0);">
+   <div class="mobile-container">
+    <div class="flex items-center justify-between py-4">
+     <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl overflow-hidden">
+       <img src="conka.jpg" alt="Gnext" class="w-full h-full object-cover">
+      </div>
+      <div>
+       <h1 class="text-xl font-bold text-gray-900">Gnext.kz</h1>
+       <p class="text-sm text-gray-500" id="header-subtitle">Выберите тип аккаунта</p>
+      </div>
+     </div>
+     <div class="flex items-center space-x-2"><button onclick="showScreen('notifications')" class="relative p-3 text-gray-600 hover:text-gray-900 transition-colors haptic"> <span class="text-xl">🔔</span> <span class="absolute top-1 right-1 w-3 h-3 bg-red-500 rounded-full"></span> </button> <button onclick="showScreen('login')" id="header-login-btn" class="custom-blue text-white px-4 py-2 text-sm rounded-xl hover:custom-blue-hover transition-colors haptic"> Войти </button>
+     </div>
+    </div>
+   </div>
+  </header><!-- Main Content -->
+  <main class="mobile-container safe-area-bottom"><!-- User Type Selection Screen -->
+   <div id="user-type-screen" class="screen fade-in py-8">
+    <div class="text-center mb-8">
+     <div class="w-24 h-24 rounded-3xl overflow-hidden mx-auto mb-6">
+      <img src="conka.jpg" alt="Gnext" class="w-full h-full object-cover">
+     </div>
+     <h2 class="mobile-title text-gray-900 mb-4">Добро пожаловать</h2>
+     <p class="mobile-subtitle text-gray-600">Выберите тип аккаунта для продолжения</p>
+    </div>
+    <div class="space-y-4"><button onclick="selectUserType('client')" class="w-full mobile-card hover-card haptic group">
+      <div class="text-center">
+       <div class="w-20 h-20 bg-green-100 group-active:bg-green-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors"><span class="text-4xl">📦</span>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-2">Я клиент</h3>
+       <p class="mobile-body text-gray-600 mb-4">Хочу отправить груз</p>
+       <div class="bg-green-100 text-green-700 px-4 py-3 rounded-xl font-medium">
+        ✨ Бесплатное размещение заявок
+       </div>
+      </div></button> <button onclick="selectUserType('driver')" class="w-full mobile-card hover-card haptic group">
+      <div class="text-center">
+       <div class="w-20 h-20 bg-blue-100 group-active:bg-blue-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-colors"><span class="text-4xl">🚛</span>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-2">Я водитель</h3>
+       <p class="mobile-body text-gray-600 mb-4">Ищу грузы для перевозки</p>
+       <div class="bg-blue-100 text-blue-700 px-4 py-3 rounded-xl font-medium">
+        🚛 Доступ к заявкам клиентов
+       </div>
+      </div></button>
+    </div>
+   </div><!-- Login/Registration Screen -->
+   <div id="login-screen" class="screen hidden py-6">
+    <div class="mobile-card">
+     <div class="text-center mb-6"><button onclick="showScreen('user-type')" class="text-gray-600 hover:text-gray-900 transition-colors haptic mb-4 flex items-center"> <span class="text-xl mr-2">←</span> <span>Назад к выбору типа</span> </button>
+      <div class="w-16 h-16 rounded-2xl overflow-hidden flex items-center justify-center mx-auto mb-4">
+       <img src="conka.jpg" alt="Gnext" class="w-full h-full object-cover" id="user-type-icon">
+      </div>
+      <h2 class="mobile-title text-gray-900 mb-2" id="welcome-title">Добро пожаловать</h2>
+      <p class="mobile-body text-gray-600" id="welcome-subtitle">Войдите в свой аккаунт</p>
+     </div>
+     <div class="mb-6">
+      <div class="flex bg-gray-100 rounded-xl p-1 mb-6"><button onclick="switchTab('login')" id="login-tab" class="flex-1 py-4 px-4 rounded-lg font-medium transition-colors custom-blue text-white haptic"> Вход </button> <button onclick="switchTab('register')" id="register-tab" class="flex-1 py-4 px-4 rounded-lg font-medium transition-colors text-gray-600 haptic"> Регистрация </button>
+      </div>
+     </div>
+     <form onsubmit="handleAuth(event)" class="space-y-5">
+      <div><label class="block font-medium text-gray-700 mb-3">Телефон или Email</label> <input type="text" class="mobile-input" placeholder="Введите телефон или email">
+      </div>
+      <div><label class="block font-medium text-gray-700 mb-3">Пароль</label> <input type="password" class="mobile-input" placeholder="Введите пароль">
+      </div>
+      <div id="register-fields" class="hidden space-y-5">
+       <div><label class="block font-medium text-gray-700 mb-3">Полное имя</label> <input type="text" class="mobile-input" placeholder="Введите полное имя">
+       </div>
+       <div id="driver-fields" class="space-y-5">
+        <div><label class="block font-medium text-gray-700 mb-3">Номер автомобиля</label> <input type="text" class="mobile-input" placeholder="Например: 123ABC01">
+        </div>
+        <div><label class="block font-medium text-gray-700 mb-3">Тип транспорта</label> <select class="mobile-input"> <option>Легковой автомобиль</option> <option>Фургон</option> <option>Грузовик до 3.5т</option> <option>Грузовик свыше 3.5т</option> </select>
+        </div>
+       </div>
+       <div id="client-fields" class="hidden space-y-5">
+        <div><label class="block font-medium text-gray-700 mb-3">Компания (необязательно)</label> <input type="text" class="mobile-input" placeholder="Название компании">
+        </div>
+       </div>
+      </div><button type="submit" class="w-full custom-blue text-white mobile-button hover:custom-blue-hover transition-colors haptic"> <span id="auth-button-text">Войти</span> </button>
+     </form>
+    </div>
+   </div><!-- Client Dashboard Screen -->
+   <div id="client-dashboard-screen" class="screen hidden py-6">
+    <div class="mb-6">
+     <h2 class="mobile-title text-gray-900 mb-2">Мои заявки</h2>
+     <p class="mobile-body text-gray-600">Управляйте заявками на перевозку</p>
+    </div><!-- Create New Request Button -->
+    <div class="mb-6"><button onclick="showScreen('create-request')" class="w-full custom-blue text-white mobile-button hover:custom-blue-hover transition-colors haptic"> <span class="text-xl mr-3">➕</span> <span>Создать новую заявку</span> </button>
+    </div><!-- Client's Requests -->
+    <div class="space-y-4" id="client-orders-container"><!-- Orders will be dynamically rendered here -->
+    </div>
+   </div><!-- Create Request Screen -->
+   <div id="create-request-screen" class="screen hidden py-6">
+    <div class="flex items-center space-x-4 mb-6"><button onclick="showScreen('client-dashboard')" class="text-gray-600 hover:text-gray-900 transition-colors haptic flex items-center"> <span class="text-xl mr-2">←</span> <span>Назад к заявкам</span> </button>
+    </div>
+    <div class="mb-6">
+     <h2 class="mobile-title text-gray-900 mb-2">Создать заявку</h2>
+     <p class="mobile-body text-gray-600">Заполните детали перевозки</p>
+    </div>
+    <form onsubmit="createRequest(event)" class="space-y-6">
+     <div class="mobile-card">
+      <h3 class="font-semibold text-gray-900 mb-4">Маршрут</h3>
+      <div class="space-y-4">
+       <div><label class="block font-medium text-gray-700 mb-3">Откуда забрать</label> <select class="mobile-input" id="pickup-city"> <option>Выберите город</option> <optgroup label="🏙️ Крупные города"> <option value="almaty">Алматы</option> <option value="astana">Астана (Нур-Султан)</option> <option value="shymkent">Шымкент</option> </optgroup> <optgroup label="🏛️ Областные центры"> <option value="aktau">Актау</option> <option value="aktobe">Актобе</option> <option value="atyrau">Атырау</option> <option value="karaganda">Караганда</option> <option value="kostanay">Костанай</option> <option value="kyzylorda">Кызылорда</option> <option value="oskemen">Усть-Каменогорск</option> <option value="pavlodar">Павлодар</option> <option value="petropavl">Петропавловск</option> <option value="semey">Семей</option> <option value="taldykorgan">Талдыкорган</option> <option value="taraz">Тараз</option> <option value="turkestan">Туркестан</option> <option value="uralsk">Уральск</option> </optgroup> </select>
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Точный адрес забора</label> <input type="text" class="mobile-input" id="pickup-address" placeholder="Введите адрес, склад или ориентир">
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Куда доставить</label> <select class="mobile-input" id="delivery-city"> <option>Выберите город</option> <optgroup label="🏙️ Крупные города"> <option value="almaty">Алматы</option> <option value="astana">Астана (Нур-Султан)</option> <option value="shymkent">Шымкент</option> </optgroup> <optgroup label="🏛️ Областные центры"> <option value="aktau">Актау</option> <option value="aktobe">Актобе</option> <option value="atyrau">Атырау</option> <option value="karaganda">Караганда</option> <option value="kostanay">Костанай</option> <option value="kyzylorda">Кызылорда</option> <option value="oskemen">Усть-Каменогорск</option> <option value="pavlodar">Павлодар</option> <option value="petropavl">Петропавловск</option> <option value="semey">Семей</option> <option value="taldykorgan">Талдыкорган</option> <option value="taraz">Тараз</option> <option value="turkestan">Туркестан</option> <option value="uralsk">Уральск</option> </optgroup> </select>
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Точный адрес доставки</label> <input type="text" class="mobile-input" id="delivery-address" placeholder="Введите адрес, склад или ориентир">
+       </div>
+      </div>
+     </div>
+     <div class="mobile-card">
+      <h3 class="font-semibold text-gray-900 mb-4">Детали груза</h3>
+      <div class="space-y-4">
+       <div><label class="block font-medium text-gray-700 mb-3">Тип транспорта</label> <select class="mobile-input" id="vehicle-type-select" onchange="updateVehicleTypeDisplay()"> <option value="">Выберите тип транспорта</option> <option value="tent">Тентовый грузовой автомобиль</option> <option value="trailer">Грузовой автомобиль с прицепом</option> <option value="refrigerator">Рефрижераторный грузовик</option> <option value="lowboy">Низкорамный трал</option> </select>
+        <div id="vehicle-type-display" class="mt-4 hidden"><!-- Vehicle type visual will be displayed here -->
+        </div>
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Тип груза</label> <select class="mobile-input" id="cargo-type-select"> <option>Выберите тип</option> <option>Электроника</option> <option>Мебель</option> <option>Одежда</option> <option>Продукты питания</option> <option>Документы</option> <option>Запчасти</option> <option>Другое</option> </select>
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Объем (м³)</label> <input type="number" step="0.1" class="mobile-input" placeholder="0.5" id="volume-input">
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Описание груза</label> <textarea class="mobile-input" rows="3" placeholder="Опишите груз, особые требования к перевозке"></textarea>
+       </div>
+      </div>
+     </div>
+     <div class="mobile-card">
+      <h3 class="font-semibold text-gray-900 mb-4">Время и условия</h3>
+      <div class="space-y-4">
+       <div class="grid grid-cols-2 gap-4">
+        <div><label class="block font-medium text-gray-700 mb-3">Дата забора</label> <input type="date" class="mobile-input">
+        </div>
+        <div><label class="block font-medium text-gray-700 mb-3">Время забора</label> <input type="time" class="mobile-input">
+        </div>
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Бюджет (необязательно)</label> <input type="number" class="mobile-input" placeholder="Укажите желаемую стоимость в ₸">
+       </div>
+       <div class="space-y-3"><label class="flex items-center space-x-3"> <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"> <span class="text-gray-700">Хрупкий груз</span> </label> <label class="flex items-center space-x-3"> <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"> <span class="text-gray-700">Требуется помощь с погрузкой/разгрузкой</span> </label>
+       </div>
+      </div>
+     </div>
+     <div class="mobile-card">
+      <h3 class="font-semibold text-gray-900 mb-4">Контактная информация</h3>
+      <div class="space-y-4">
+       <div><label class="block font-medium text-gray-700 mb-3">Контактное лицо</label> <input type="text" class="mobile-input" placeholder="Ваше имя">
+       </div>
+       <div><label class="block font-medium text-gray-700 mb-3">Телефон</label> <input type="tel" class="mobile-input" placeholder="+7 (777) 123-4567">
+       </div>
+      </div>
+     </div><button type="submit" class="w-full custom-blue text-white mobile-button hover:custom-blue-hover transition-colors haptic"> Опубликовать заявку бесплатно </button>
+    </form>
+   </div><!-- Order Catalog Screen (Driver View) -->
+   <div id="orders-screen" class="screen hidden py-6">
+    <div class="mb-6">
+     <h2 class="mobile-title text-gray-900 mb-3">Доступные грузоперевозки</h2>
+     <p class="mobile-body text-gray-600">Просматривайте и разблокируйте заявки на перевозку</p>
+    </div><!-- Filters -->
+    <div class="mobile-card mb-6">
+     <div class="grid grid-cols-2 gap-4">
+      <div><label class="block font-medium text-gray-700 mb-3">Направление</label> <select class="mobile-input"> <option>Все направления</option> <option>Алматы → Нур-Султан</option> <option>Шымкент → Караганда</option> <option>Актобе → Атырау</option> <option>Павлодар → Семей</option> </select>
+      </div>
+      <div><label class="block font-medium text-gray-700 mb-3">Тип груза</label> <select class="mobile-input"> <option>Все типы</option> <option>Электроника</option> <option>Мебель</option> <option>Продукты</option> <option>Документы</option> </select>
+      </div>
+     </div>
+    </div><!-- Order Cards - Dynamically Generated -->
+    <div class="space-y-4" id="driver-orders-container"><!-- Orders will be dynamically rendered here -->
+    </div>
+   </div><!-- Order Details Screen -->
+   <div id="order-details-screen" class="screen hidden py-6">
+    <div class="flex items-center space-x-4 mb-6"><button onclick="showScreen('orders')" class="text-gray-600 hover:text-gray-900 transition-colors haptic flex items-center"> <span class="text-xl mr-2">←</span> <span>Назад к заказам</span> </button>
+    </div>
+    <div class="mobile-card" id="order-details-container"><!-- Order details will be dynamically rendered here -->
+    </div>
+   </div><!-- Payment Screen -->
+   <div id="payment-screen" class="screen hidden py-6">
+    <div class="flex items-center space-x-4 mb-6"><button onclick="showScreen('order-details')" class="text-gray-600 hover:text-gray-900 transition-colors haptic flex items-center"> <span class="text-xl mr-2">←</span> <span>Назад</span> </button>
+    </div>
+    <div class="mobile-card">
+     <div class="text-center mb-6">
+      <div class="w-16 h-16 custom-blue-light rounded-2xl flex items-center justify-center mx-auto mb-4"><span class="text-2xl">💳</span>
+      </div>
+      <h2 class="mobile-title text-gray-900 mb-2">Разблокировать контакт</h2>
+      <p class="mobile-body text-gray-600">Выберите способ оплаты</p>
+     </div>
+     <div class="space-y-4 mb-6">
+      <div class="border border-gray-200 rounded-lg p-4 haptic" onclick="selectPayment('wallet')">
+       <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+         <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center"><span class="text-blue-600">💰</span>
+         </div>
+         <div>
+          <p class="font-medium text-gray-900">Внутренний кошелек</p>
+          <p class="mobile-caption text-gray-600">Баланс: 10000 ₸</p>
+         </div>
+        </div><input type="radio" name="payment" value="wallet" class="w-5 h-5 text-blue-600">
+       </div>
+      </div>
+      <div class="border border-gray-200 rounded-lg p-4 haptic" onclick="selectPayment('card')">
+       <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+         <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"><span class="text-green-600">💳</span>
+         </div>
+         <div>
+          <p class="font-medium text-gray-900">Банковская карта</p>
+          <p class="mobile-caption text-gray-600">Visa, Mastercard и др.</p>
+         </div>
+        </div><input type="radio" name="payment" value="card" class="w-5 h-5 text-blue-600">
+       </div>
+      </div>
+      <div class="border border-gray-200 rounded-lg p-4 haptic" onclick="selectPayment('kaspi')">
+       <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+         <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center"><span class="text-red-600">🏦</span>
+         </div>
+         <div>
+          <p class="font-medium text-gray-900">Kaspi Pay</p>
+          <p class="mobile-caption text-gray-600">Оплата через Kaspi</p>
+         </div>
+        </div><input type="radio" name="payment" value="kaspi" class="w-5 h-5 text-blue-600">
+       </div>
+      </div>
+     </div>
+     <div class="bg-gray-50 rounded-lg p-4 mb-6">
+      <div class="flex justify-between items-center mb-2"><span class="text-gray-600">Разблокировка 1 контакта</span> <span class="font-medium text-gray-900">2000 ₸</span>
+      </div>
+      <div class="flex justify-between items-center mobile-caption text-gray-500"><span>Комиссия</span> <span>0 ₸</span>
+      </div>
+      <div class="border-t border-gray-200 mt-3 pt-3 flex justify-between items-center font-semibold"><span>Итого</span> <span>2000 ₸</span>
+      </div>
+     </div>
+     <div class="space-y-4"><button onclick="processPayment()" class="w-full custom-blue text-white mobile-button hover:custom-blue-hover transition-colors haptic"> Завершить оплату </button>
+      <div class="text-center"><button onclick="showPackages()" class="text-blue-600 hover:text-blue-700 mobile-caption font-medium haptic"> Посмотреть пакетные предложения </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Profile & Balance Screen -->
+   <div id="profile-screen" class="screen hidden py-6">
+    <div class="mb-6">
+     <h2 class="mobile-title text-gray-900 mb-2">Профиль водителя</h2>
+     <p class="mobile-body text-gray-600">Управляйте аккаунтом и просматривайте историю транзакций</p>
+    </div><!-- Profile Info -->
+    <div class="mobile-card mb-6">
+     <div class="text-center mb-6">
+      <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4"><span class="text-2xl text-gray-600">👤</span>
+      </div><!-- View Mode -->
+      <div id="profile-view-mode">
+       <h3 class="text-xl font-semibold text-gray-900" id="profile-name">Асылбек Нурланов</h3>
+       <p class="text-gray-600" id="profile-email">asylbek.nurlanov@email.com</p>
+       <p class="mobile-caption text-gray-500" id="profile-phone">+7 (777) 123-4567</p><button onclick="enableProfileEdit()" class="mt-4 text-blue-600 hover:text-blue-700 font-medium mobile-caption haptic"> ✏️ Редактировать профиль </button>
+      </div><!-- Edit Mode -->
+      <div id="profile-edit-mode" class="hidden">
+       <form onsubmit="saveProfile(event)" class="space-y-4">
+        <div><label class="block font-medium text-gray-700 mb-2 text-left">ФИО</label> <input type="text" id="edit-name" class="mobile-input text-center" placeholder="Введите полное имя">
+        </div>
+        <div><label class="block font-medium text-gray-700 mb-2 text-left">Номер телефона</label> <input type="tel" id="edit-phone" class="mobile-input text-center" placeholder="+7 (777) 123-4567">
+        </div>
+        <div class="flex space-x-3 mt-6"><button type="submit" class="flex-1 custom-blue text-white py-3 rounded-lg font-medium hover:custom-blue-hover transition-colors haptic"> Сохранить </button> <button type="button" onclick="cancelProfileEdit()" class="flex-1 bg-white border border-gray-200 text-gray-900 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors haptic"> Отмена </button>
+        </div>
+       </form>
+      </div>
+     </div>
+     <div class="space-y-4">
+      <div class="bg-green-50 rounded-lg p-4 text-center">
+       <p class="mobile-caption text-green-600 mb-1">Баланс кошелька</p>
+       <p class="text-2xl font-bold text-green-700">10000 ₸</p>
+      </div><button class="w-full bg-white border border-gray-200 text-gray-900 mobile-button hover:bg-gray-50 transition-colors haptic"> Пополнить баланс </button>
+      <div class="grid grid-cols-2 gap-3 text-center">
+       <div class="bg-gray-50 rounded-lg p-3">
+        <p class="text-lg font-semibold text-gray-900">12</p>
+        <p class="mobile-caption text-gray-600">Разблокировано</p>
+       </div>
+       <div class="bg-gray-50 rounded-lg p-3">
+        <p class="text-lg font-semibold text-gray-900">3</p>
+        <p class="mobile-caption text-gray-600">Завершено</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Transaction History -->
+    <div class="mobile-card mb-6">
+     <h3 class="text-lg font-semibold text-gray-900 mb-4">Последние транзакции</h3>
+     <div class="space-y-4">
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center"><span class="text-red-600">📱</span>
+        </div>
+        <div>
+         <p class="font-medium text-gray-900">Разблокировка контакта</p>
+         <p class="mobile-caption text-gray-600">Заказ №12345 - Электроника</p>
+         <p class="mobile-caption text-gray-500">14 янв 2025 в 14:30</p>
+        </div>
+       </div><span class="font-semibold text-red-600">-2000 ₸</span>
+      </div>
+      <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+       <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center"><span class="text-green-600">💰</span>
+        </div>
+        <div>
+         <p class="font-medium text-gray-900">Пополнение кошелька</p>
+         <p class="mobile-caption text-gray-600">Банковская карта ****1234</p>
+         <p class="mobile-caption text-gray-500">13 янв 2025 в 10:15</p>
+        </div>
+       </div><span class="font-semibold text-green-600">+12000 ₸</span>
+      </div>
+     </div>
+     <div class="mt-6 pt-4 border-t border-gray-200"><button class="text-blue-600 hover:text-blue-700 font-medium mobile-caption haptic"> Посмотреть все транзакции → </button>
+     </div>
+    </div><!-- Purchased Requests -->
+    <div class="mobile-card">
+     <h3 class="text-lg font-semibold text-gray-900 mb-4">Разблокированные контакты</h3>
+     <div class="border border-gray-200 rounded-lg p-4">
+      <div class="flex items-start justify-between mb-3">
+       <div>
+        <p class="font-medium text-gray-900">Алматы → Нур-Султан</p>
+        <p class="mobile-caption text-gray-600">Электроника, 0.5м³</p>
+       </div><span class="mobile-caption bg-green-100 text-green-700 px-2 py-1 rounded-full">Активно</span>
+      </div>
+      <div class="bg-blue-50 rounded-lg p-3 mb-4">
+       <p class="font-medium text-gray-900 mb-1">📞 Сара Жанибекова</p>
+       <p class="mobile-caption text-gray-700">+7 (777) 987-6543</p>
+       <p class="mobile-caption text-gray-700">ул. Райымбека 348, Алматы 050061</p>
+      </div>
+      <div class="flex space-x-3"><button class="flex-1 custom-blue text-white py-3 rounded-lg font-medium hover:custom-blue-hover transition-colors haptic"> 📞 Позвонить </button> <button class="flex-1 bg-white border border-gray-200 text-gray-900 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors haptic"> 💬 Чат </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Notifications Screen -->
+   <div id="notifications-screen" class="screen hidden py-6">
+    <div class="mb-6">
+     <h2 class="mobile-title text-gray-900 mb-2">Уведомления</h2>
+     <p class="mobile-body text-gray-600">Следите за обновлениями ваших перевозок и аккаунта</p>
+    </div><!-- Account Type Switcher -->
+    <div class="mobile-card mb-6">
+     <div class="flex items-center justify-between mb-4">
+      <div>
+       <h3 class="font-semibold text-gray-900">Тип аккаунта</h3>
+       <p class="mobile-caption text-gray-600">Переключайтесь между режимами</p>
+      </div>
+      <div class="flex items-center space-x-2"><span class="text-2xl" id="current-account-icon">🚛</span> <span class="font-medium text-gray-900" id="current-account-type">Водитель</span>
+      </div>
+     </div>
+     <div class="flex bg-gray-100 rounded-xl p-1"><button onclick="switchAccountType('driver')" id="switch-driver" class="flex-1 py-3 px-4 rounded-lg font-medium transition-colors custom-blue text-white haptic flex items-center justify-center space-x-2"> <span>🚛</span> <span>Водитель</span> </button> <button onclick="switchAccountType('client')" id="switch-client" class="flex-1 py-3 px-4 rounded-lg font-medium transition-colors text-gray-600 haptic flex items-center justify-center space-x-2"> <span>📦</span> <span>Клиент</span> </button>
+     </div>
+     <div class="mt-4 p-3 bg-blue-50 rounded-lg">
+      <p class="mobile-caption text-blue-700">💡 Вы можете легко переключаться между режимами водителя и клиента в любое время</p>
+     </div>
+    </div>
+    <div class="space-y-4">
+     <div class="mobile-card">
+      <div class="flex items-start space-x-4">
+       <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-blue-600">📦</span>
+       </div>
+       <div class="flex-1">
+        <div class="flex items-start justify-between mb-2">
+         <h3 class="font-medium text-gray-900">Новая перевозка доступна</h3><span class="mobile-caption text-gray-500">2 мин назад</span>
+        </div>
+        <p class="mobile-caption text-gray-600 mb-3">Новая перевозка электроники из Актобе в Атырау теперь доступна. Объем: 1.2м³, Расстояние: 450км</p><button class="text-blue-600 hover:text-blue-700 mobile-caption font-medium haptic"> Посмотреть перевозку → </button>
+       </div>
+      </div>
+     </div>
+     <div class="mobile-card">
+      <div class="flex items-start space-x-4">
+       <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-green-600">✅</span>
+       </div>
+       <div class="flex-1">
+        <div class="flex items-start justify-between mb-2">
+         <h3 class="font-medium text-gray-900">Платеж подтвержден</h3><span class="mobile-caption text-gray-500">1 час назад</span>
+        </div>
+        <p class="mobile-caption text-gray-600">Ваш платеж в размере 2000 ₸ за разблокировку контактных данных успешно обработан.</p>
+       </div>
+      </div>
+     </div>
+     <div class="mobile-card">
+      <div class="flex items-start space-x-4">
+       <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-yellow-600">⏰</span>
+       </div>
+       <div class="flex-1">
+        <div class="flex items-start justify-between mb-2">
+         <h3 class="font-medium text-gray-900">Напоминание о заборе</h3><span class="mobile-caption text-gray-500">3 часа назад</span>
+        </div>
+        <p class="mobile-caption text-gray-600">Не забудьте о заборе груза, запланированном на завтра в 10:00 в Алматы. Контакт: Сара Жанибекова</p>
+       </div>
+      </div>
+     </div>
+     <div class="mobile-card">
+      <div class="flex items-start space-x-4">
+       <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0"><span class="text-purple-600">💰</span>
+       </div>
+       <div class="flex-1">
+        <div class="flex items-start justify-between mb-2">
+         <h3 class="font-medium text-gray-900">Низкий баланс кошелька</h3><span class="mobile-caption text-gray-500">1 день назад</span>
+        </div>
+        <p class="mobile-caption text-gray-600 mb-3">Баланс вашего кошелька заканчивается (10000 ₸). Рассмотрите возможность пополнения для продолжения разблокировки контактов.</p><button class="text-blue-600 hover:text-blue-700 mobile-caption font-medium haptic"> Пополнить баланс → </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </main><!-- Bottom Navigation -->
+  <nav class="bottom-nav"><!-- Driver Navigation -->
+   <div id="driver-nav" class="flex justify-around hidden"><button onclick="showScreen('orders')" id="nav-orders" class="nav-button haptic"> <span class="text-2xl mb-1">📦</span> <span class="mobile-caption text-gray-600">Заказы</span> </button> <button onclick="showScreen('profile')" id="nav-profile" class="nav-button haptic"> <span class="text-2xl mb-1">👤</span> <span class="mobile-caption text-gray-600">Профиль</span> </button> <button onclick="showScreen('notifications')" id="nav-notifications" class="nav-button relative haptic"> <span class="text-2xl mb-1">🔔</span> <span class="mobile-caption text-gray-600">Уведомления</span>
+     <div class="absolute top-1 right-2 w-2 h-2 bg-red-500 rounded-full"></div></button>
+   </div><!-- Client Navigation -->
+   <div id="client-nav" class="flex justify-around hidden"><button onclick="showScreen('client-dashboard')" id="nav-client-dashboard" class="nav-button haptic"> <span class="text-2xl mb-1">📋</span> <span class="mobile-caption text-gray-600">Мои заявки</span> </button> <button onclick="showScreen('create-request')" id="nav-create-request" class="nav-button haptic"> <span class="text-2xl mb-1">➕</span> <span class="mobile-caption text-gray-600">Создать</span> </button> <button onclick="showScreen('notifications')" id="nav-client-notifications" class="nav-button relative haptic"> <span class="text-2xl mb-1">🔔</span> <span class="mobile-caption text-gray-600">Уведомления</span>
+     <div class="absolute top-1 right-2 w-2 h-2 bg-red-500 rounded-full"></div></button>
+   </div>
+
+   <div class="mt-3 pt-3 border-t border-gray-100 flex items-center justify-center space-x-4">
+    <button type="button" class="footer-link text-gray-500 hover:text-gray-900 haptic" onclick="openLegalModal('privacy')">Политика конфиденциальности</button>
+    <span class="text-gray-300">|</span>
+    <button type="button" class="footer-link text-gray-500 hover:text-gray-900 haptic" onclick="openLegalModal('terms')">Условия использования</button>
+   </div>
+  </nav>
+
+  <div id="legal-modal" class="hidden fixed inset-0 z-[60]">
+   <div class="absolute inset-0 bg-black/50" onclick="closeLegalModal()"></div>
+   <div class="absolute left-0 right-0 bottom-0 bg-white rounded-t-2xl max-w-[430px] mx-auto" style="padding-bottom: calc(env(safe-area-inset-bottom, 34px) + 16px);">
+    <div class="px-5 pt-5 pb-3 border-b border-gray-100 flex items-center justify-between">
+     <h3 id="legal-modal-title" class="text-lg font-semibold text-gray-900">Документ</h3>
+     <button type="button" class="p-2 rounded-lg text-gray-600 hover:text-gray-900 haptic" onclick="closeLegalModal()">✕</button>
+    </div>
+    <div id="legal-modal-body" class="px-5 py-4 max-h-[70vh] overflow-auto mobile-body text-gray-700 whitespace-pre-line"></div>
+   </div>
+  </div>
+
+  <script>
+        // Global orders storage - shared between clients and drivers
+        let globalOrders = [
+            {
+                id: 1,
+                pickupCity: 'almaty',
+                pickupCityName: 'Алматы',
+                deliveryCity: 'astana',
+                deliveryCityName: 'Астана (Нур-Султан)',
+                pickupAddress: 'ул. Райымбека 348, Алматы 050061',
+                deliveryAddress: 'ул. Кунаева 12/1, Астана 010000',
+                cargoType: 'Электроника',
+                volume: '0.5',
+                description: 'Хрупкое электронное оборудование, включая ноутбуки и мониторы',
+                pickupDate: '2025-01-15',
+                pickupTime: '10:00',
+                budget: '50000',
+                fragile: true,
+                helpNeeded: false,
+                contactName: 'Сара Жанибекова',
+                contactPhone: '+7 (777) 987-6543',
+                status: 'active',
+                views: 12,
+                interested: 3,
+                createdBy: 'client',
+                createdAt: new Date(Date.now() - 3600000),
+                isInternational: false,
+                distance: '1200км',
+                vehicleType: 'tent'
+            },
+            {
+                id: 2,
+                pickupCity: 'shymkent',
+                pickupCityName: 'Шымкент',
+                deliveryCity: 'karaganda',
+                deliveryCityName: 'Караганда',
+                pickupAddress: 'ул. Байтурсынова 1А, Шымкент 160012',
+                deliveryAddress: 'ул. Бухар жырау 38, Караганда 100000',
+                cargoType: 'Мебель',
+                volume: '2.5',
+                description: 'Офисная мебель: столы, стулья, шкафы',
+                pickupDate: '2025-01-13',
+                pickupTime: '14:00',
+                budget: '75000',
+                fragile: false,
+                helpNeeded: true,
+                contactName: 'Ерлан Касымов',
+                contactPhone: '+7 (777) 555-1234',
+                status: 'in-progress',
+                views: 8,
+                interested: 1,
+                assignedDriver: 'Ерлан Касымов',
+                driverPhone: '+7 (777) 555-1234',
+                createdBy: 'client',
+                createdAt: new Date(Date.now() - 172800000),
+                isInternational: false,
+                distance: '850км',
+                vehicleType: 'trailer'
+            },
+            {
+                id: 3,
+                pickupCity: 'aktobe',
+                pickupCityName: 'Актобе',
+                deliveryCity: 'atyrau',
+                deliveryCityName: 'Атырау',
+                pickupAddress: 'ул. Абилкайыр хана 45, Актобе 030000',
+                deliveryAddress: 'ул. Сатпаева 1, Атырау 060002',
+                cargoType: 'Электроника',
+                volume: '1.2',
+                description: 'Смартфоны, планшеты, ноутбуки. Требует осторожного обращения.',
+                pickupDate: '2025-01-16',
+                pickupTime: '09:00',
+                budget: '180000',
+                fragile: true,
+                helpNeeded: false,
+                contactName: 'Айжан Сериккызы',
+                contactPhone: '+7 (701) 234-5678',
+                status: 'active',
+                views: 15,
+                interested: 5,
+                createdBy: 'other-client',
+                createdAt: new Date(Date.now() - 3600000),
+                isInternational: false,
+                distance: '450км',
+                vehicleType: 'refrigerator'
+            },
+            {
+                id: 4,
+                pickupCity: 'pavlodar',
+                pickupCityName: 'Павлодар',
+                deliveryCity: 'semey',
+                deliveryCityName: 'Семей',
+                pickupAddress: 'ул. Ленина 45, Павлодар 140000',
+                deliveryAddress: 'ул. Шакарима 12, Семей 071400',
+                cargoType: 'Текстиль',
+                volume: '8.5',
+                description: 'Хлопковые ткани, одежда. Требуется фура 20т.',
+                pickupDate: '2025-01-17',
+                pickupTime: '06:00',
+                budget: '280000',
+                fragile: false,
+                helpNeeded: true,
+                contactName: 'Нурлан Абдуллаев',
+                contactPhone: '+7 (747) 567-8901',
+                status: 'active',
+                views: 22,
+                interested: 8,
+                createdBy: 'other-client',
+                createdAt: new Date(Date.now() - 7200000),
+                isInternational: false,
+                distance: '320км',
+                vehicleType: 'lowboy'
+            }
+        ];
+
+        // Driver's unlocked contacts storage
+        let unlockedContacts = [];
+
+        // Driver's wallet balance
+        let driverBalance = 10000;
+
+        let currentUserType = null;
+
+        // Update vehicle type display with icon
+        function updateVehicleTypeDisplay() {
+            const select = document.getElementById('vehicle-type-select');
+            const display = document.getElementById('vehicle-type-display');
+            const value = select.value;
+            
+            if (!value) {
+                display.classList.add('hidden');
+                return;
+            }
+            
+            const vehicleTypes = {
+                'tent': {
+                    name: 'Тентовый грузовой автомобиль',
+                    icon: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="28" width="48" height="20" rx="2" fill="#4DA6FF"/>
+                        <rect x="10" y="30" width="44" height="16" rx="1" fill="#E6F3FF"/>
+                        <path d="M14 30 L18 38 L22 30 L26 38 L30 30 L34 38 L38 30 L42 38 L46 30 L50 38 L50 46 L14 46 Z" fill="#4DA6FF" opacity="0.3"/>
+                        <rect x="8" y="48" width="10" height="8" rx="1" fill="#333"/>
+                        <rect x="46" y="48" width="10" height="8" rx="1" fill="#333"/>
+                        <circle cx="13" cy="54" r="4" fill="#222"/>
+                        <circle cx="13" cy="54" r="2" fill="#888"/>
+                        <circle cx="51" cy="54" r="4" fill="#222"/>
+                        <circle cx="51" cy="54" r="2" fill="#888"/>
+                        <rect x="4" y="42" width="6" height="6" rx="1" fill="#FFD700"/>
+                        <rect x="54" y="42" width="6" height="6" rx="1" fill="#FF4444"/>
+                    </svg>`,
+                    description: 'Универсальный тентованный грузовик для различных типов грузов'
+                },
+                'trailer': {
+                    name: 'Грузовой автомобиль с прицепом',
+                    icon: `<svg class="w-20 h-16" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="32" width="18" height="16" rx="2" fill="#4DA6FF"/>
+                        <rect x="6" y="34" width="14" height="12" rx="1" fill="#E6F3FF"/>
+                        <rect x="24" y="28" width="52" height="20" rx="2" fill="#4DA6FF"/>
+                        <rect x="26" y="30" width="48" height="16" rx="1" fill="#E6F3FF"/>
+                        <rect x="4" y="48" width="8" height="8" rx="1" fill="#333"/>
+                        <rect x="14" y="48" width="8" height="8" rx="1" fill="#333"/>
+                        <rect x="54" y="48" width="8" height="8" rx="1" fill="#333"/>
+                        <rect x="68" y="48" width="8" height="8" rx="1" fill="#333"/>
+                        <circle cx="8" cy="54" r="4" fill="#222"/>
+                        <circle cx="8" cy="54" r="2" fill="#888"/>
+                        <circle cx="18" cy="54" r="4" fill="#222"/>
+                        <circle cx="18" cy="54" r="2" fill="#888"/>
+                        <circle cx="58" cy="54" r="4" fill="#222"/>
+                        <circle cx="58" cy="54" r="2" fill="#888"/>
+                        <circle cx="72" cy="54" r="4" fill="#222"/>
+                        <circle cx="72" cy="54" r="2" fill="#888"/>
+                        <rect x="2" y="44" width="4" height="4" rx="1" fill="#FFD700"/>
+                        <rect x="74" y="44" width="4" height="4" rx="1" fill="#FF4444"/>
+                    </svg>`,
+                    description: 'Большегрузный автомобиль с прицепом для крупных партий'
+                },
+                'refrigerator': {
+                    name: 'Рефрижераторный грузовик',
+                    icon: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="8" y="28" width="48" height="20" rx="2" fill="#87CEEB"/>
+                        <rect x="10" y="30" width="44" height="16" rx="1" fill="#E0F4FF"/>
+                        <line x1="32" y1="30" x2="32" y2="46" stroke="#87CEEB" stroke-width="2"/>
+                        <circle cx="20" cy="35" r="2" fill="#4DA6FF"/>
+                        <circle cx="44" cy="35" r="2" fill="#4DA6FF"/>
+                        <circle cx="20" cy="41" r="2" fill="#4DA6FF"/>
+                        <circle cx="44" cy="41" r="2" fill="#4DA6FF"/>
+                        <path d="M28 34 L30 36 L28 38" stroke="#FF6B6B" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M36 34 L34 36 L36 38" stroke="#4DA6FF" stroke-width="1.5" stroke-linecap="round"/>
+                        <rect x="8" y="48" width="10" height="8" rx="1" fill="#333"/>
+                        <rect x="46" y="48" width="10" height="8" rx="1" fill="#333"/>
+                        <circle cx="13" cy="54" r="4" fill="#222"/>
+                        <circle cx="13" cy="54" r="2" fill="#888"/>
+                        <circle cx="51" cy="54" r="4" fill="#222"/>
+                        <circle cx="51" cy="54" r="2" fill="#888"/>
+                        <rect x="52" y="32" width="3" height="8" rx="1" fill="#666"/>
+                    </svg>`,
+                    description: 'Рефрижератор для перевозки скоропортящихся грузов'
+                },
+                'lowboy': {
+                    name: 'Низкорамный трал',
+                    icon: `<svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="32" width="12" height="12" rx="2" fill="#4DA6FF"/>
+                        <rect x="6" y="34" width="8" height="8" rx="1" fill="#E6F3FF"/>
+                        <path d="M16 38 L20 42 L48 42 L52 38 L16 38 Z" fill="#FFD700"/>
+                        <rect x="20" y="42" width="32" height="4" fill="#FFA500"/>
+                        <rect x="4" y="48" width="8" height="8" rx="1" fill="#333"/>
+                        <rect x="52" y="48" width="8" height="8" rx="1" fill="#333"/>
+                        <rect x="28" y="48" width="8" height="8" rx="1" fill="#333"/>
+                        <circle cx="8" cy="54" r="4" fill="#222"/>
+                        <circle cx="8" cy="54" r="2" fill="#888"/>
+                        <circle cx="32" cy="54" r="4" fill="#222"/>
+                        <circle cx="32" cy="54" r="2" fill="#888"/>
+                        <circle cx="56" cy="54" r="4" fill="#222"/>
+                        <circle cx="56" cy="54" r="2" fill="#888"/>
+                        <rect x="24" y="30" width="16" height="8" rx="2" fill="#999" opacity="0.6"/>
+                        <rect x="2" y="40" width="4" height="4" rx="1" fill="#FFD700"/>
+                    </svg>`,
+                    description: 'Низкорамный трал для перевозки негабаритных грузов'
+                }
+            };
+            
+            const vehicle = vehicleTypes[value];
+            if (vehicle) {
+                display.innerHTML = `
+                    <div class="bg-gray-50 rounded-lg p-4 flex items-start space-x-4 border border-gray-200">
+                        <div class="flex-shrink-0">
+                            ${vehicle.icon}
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-semibold text-gray-900 mb-1">${vehicle.name}</h4>
+                            <p class="mobile-caption text-gray-600">${vehicle.description}</p>
+                        </div>
+                    </div>
+                `;
+                display.classList.remove('hidden');
+            }
+        }
+
+        // Get vehicle type icon for display
+        function getVehicleTypeIcon(vehicleType) {
+            const icons = {
+                'tent': `<svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="28" width="48" height="20" rx="2" fill="#4DA6FF"/>
+                    <rect x="10" y="30" width="44" height="16" rx="1" fill="#E6F3FF"/>
+                    <path d="M14 30 L18 38 L22 30 L26 38 L30 30 L34 38 L38 30 L42 38 L46 30 L50 38 L50 46 L14 46 Z" fill="#4DA6FF" opacity="0.3"/>
+                    <rect x="8" y="48" width="10" height="8" rx="1" fill="#333"/>
+                    <rect x="46" y="48" width="10" height="8" rx="1" fill="#333"/>
+                    <circle cx="13" cy="54" r="4" fill="#222"/>
+                    <circle cx="13" cy="54" r="2" fill="#888"/>
+                    <circle cx="51" cy="54" r="4" fill="#222"/>
+                    <circle cx="51" cy="54" r="2" fill="#888"/>
+                    <rect x="4" y="42" width="6" height="6" rx="1" fill="#FFD700"/>
+                    <rect x="54" y="42" width="6" height="6" rx="1" fill="#FF4444"/>
+                </svg>`,
+                'trailer': `<svg class="w-10 h-8" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="32" width="18" height="16" rx="2" fill="#4DA6FF"/>
+                    <rect x="6" y="34" width="14" height="12" rx="1" fill="#E6F3FF"/>
+                    <rect x="24" y="28" width="52" height="20" rx="2" fill="#4DA6FF"/>
+                    <rect x="26" y="30" width="48" height="16" rx="1" fill="#E6F3FF"/>
+                    <rect x="4" y="48" width="8" height="8" rx="1" fill="#333"/>
+                    <rect x="14" y="48" width="8" height="8" rx="1" fill="#333"/>
+                    <rect x="54" y="48" width="8" height="8" rx="1" fill="#333"/>
+                    <rect x="68" y="48" width="8" height="8" rx="1" fill="#333"/>
+                    <circle cx="8" cy="54" r="4" fill="#222"/>
+                    <circle cx="8" cy="54" r="2" fill="#888"/>
+                    <circle cx="18" cy="54" r="4" fill="#222"/>
+                    <circle cx="18" cy="54" r="2" fill="#888"/>
+                    <circle cx="58" cy="54" r="4" fill="#222"/>
+                    <circle cx="58" cy="54" r="2" fill="#888"/>
+                    <circle cx="72" cy="54" r="4" fill="#222"/>
+                    <circle cx="72" cy="54" r="2" fill="#888"/>
+                    <rect x="2" y="44" width="4" height="4" rx="1" fill="#FFD700"/>
+                    <rect x="74" y="44" width="4" height="4" rx="1" fill="#FF4444"/>
+                </svg>`,
+                'refrigerator': `<svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="28" width="48" height="20" rx="2" fill="#87CEEB"/>
+                    <rect x="10" y="30" width="44" height="16" rx="1" fill="#E0F4FF"/>
+                    <line x1="32" y1="30" x2="32" y2="46" stroke="#87CEEB" stroke-width="2"/>
+                    <circle cx="20" cy="35" r="2" fill="#4DA6FF"/>
+                    <circle cx="44" cy="35" r="2" fill="#4DA6FF"/>
+                    <circle cx="20" cy="41" r="2" fill="#4DA6FF"/>
+                    <circle cx="44" cy="41" r="2" fill="#4DA6FF"/>
+                    <path d="M28 34 L30 36 L28 38" stroke="#FF6B6B" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M36 34 L34 36 L36 38" stroke="#4DA6FF" stroke-width="1.5" stroke-linecap="round"/>
+                    <rect x="8" y="48" width="10" height="8" rx="1" fill="#333"/>
+                    <rect x="46" y="48" width="10" height="8" rx="1" fill="#333"/>
+                    <circle cx="13" cy="54" r="4" fill="#222"/>
+                    <circle cx="13" cy="54" r="2" fill="#888"/>
+                    <circle cx="51" cy="54" r="4" fill="#222"/>
+                    <circle cx="51" cy="54" r="2" fill="#888"/>
+                    <rect x="52" y="32" width="3" height="8" rx="1" fill="#666"/>
+                </svg>`,
+                'lowboy': `<svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="32" width="12" height="12" rx="2" fill="#4DA6FF"/>
+                    <rect x="6" y="34" width="8" height="8" rx="1" fill="#E6F3FF"/>
+                    <path d="M16 38 L20 42 L48 42 L52 38 L16 38 Z" fill="#FFD700"/>
+                    <rect x="20" y="42" width="32" height="4" fill="#FFA500"/>
+                    <rect x="4" y="48" width="8" height="8" rx="1" fill="#333"/>
+                    <rect x="52" y="48" width="8" height="8" rx="1" fill="#333"/>
+                    <rect x="28" y="48" width="8" height="8" rx="1" fill="#333"/>
+                    <circle cx="8" cy="54" r="4" fill="#222"/>
+                    <circle cx="8" cy="54" r="2" fill="#888"/>
+                    <circle cx="32" cy="54" r="4" fill="#222"/>
+                    <circle cx="32" cy="54" r="2" fill="#888"/>
+                    <circle cx="56" cy="54" r="4" fill="#222"/>
+                    <circle cx="56" cy="54" r="2" fill="#888"/>
+                    <rect x="24" y="30" width="16" height="8" rx="2" fill="#999" opacity="0.6"/>
+                    <rect x="2" y="40" width="4" height="4" rx="1" fill="#FFD700"/>
+                </svg>`
+            };
+            
+            return icons[vehicleType] || '';
+        }
+
+        // Get vehicle type name
+        function getVehicleTypeName(vehicleType) {
+            const names = {
+                'tent': 'Тентовый',
+                'trailer': 'С прицепом',
+                'refrigerator': 'Рефрижератор',
+                'lowboy': 'Низкорамный трал'
+            };
+            
+            return names[vehicleType] || vehicleType;
+        }
+
+        // Screen management
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            
+            // Show selected screen
+            const targetScreen = document.getElementById(screenName + '-screen');
+            if (targetScreen) {
+                targetScreen.classList.remove('hidden');
+                targetScreen.classList.add('fade-in');
+            }
+            
+            // Update header subtitle
+            updateHeaderSubtitle(screenName);
+            
+            // Update navigation active state
+            document.querySelectorAll('[id^="nav-"]').forEach(nav => {
+                nav.classList.remove('nav-active');
+            });
+            const activeNav = document.getElementById('nav-' + screenName) || 
+                             document.getElementById('nav-client-' + screenName);
+            if (activeNav) {
+                activeNav.classList.add('nav-active');
+            }
+        }
+
+        // Update header subtitle
+        function updateHeaderSubtitle(screenName) {
+            const subtitleElement = document.getElementById('header-subtitle');
+            
+            const subtitles = {
+                'user-type': 'Выберите тип аккаунта',
+                'login': 'Вход в систему',
+                'orders': 'Доступные заказы',
+                'order-details': 'Детали заказа',
+                'payment': 'Оплата',
+                'profile': 'Профиль водителя',
+                'client-dashboard': 'Мои заявки',
+                'create-request': 'Создать заявку',
+                'notifications': 'Уведомления'
+            };
+            
+            if (subtitleElement && subtitles[screenName]) {
+                subtitleElement.textContent = subtitles[screenName];
+            }
+        }
+
+        // Select user type
+        function selectUserType(type) {
+            currentUserType = type;
+            
+            // Update login screen based on user type
+            const userTypeIcon = document.getElementById('user-type-icon');
+            const welcomeTitle = document.getElementById('welcome-title');
+            const welcomeSubtitle = document.getElementById('welcome-subtitle');
+            const driverFields = document.getElementById('driver-fields');
+            const clientFields = document.getElementById('client-fields');
+            
+            if (type === 'client') {
+                welcomeTitle.textContent = 'Клиент';
+                welcomeSubtitle.textContent = 'Войдите как клиент для размещения заявок';
+                driverFields.classList.add('hidden');
+                clientFields.classList.remove('hidden');
+            } else {
+                welcomeTitle.textContent = 'Водитель';
+                welcomeSubtitle.textContent = 'Войдите как водитель для поиска грузов';
+                clientFields.classList.add('hidden');
+                driverFields.classList.remove('hidden');
+            }
+            
+            showScreen('login');
+        }
+
+        // Authentication tab switching
+        function switchTab(tab) {
+            const loginTab = document.getElementById('login-tab');
+            const registerTab = document.getElementById('register-tab');
+            const registerFields = document.getElementById('register-fields');
+            const buttonText = document.getElementById('auth-button-text');
+
+            if (tab === 'login') {
+                loginTab.classList.add('custom-blue', 'text-white');
+                loginTab.classList.remove('text-gray-600');
+                registerTab.classList.remove('custom-blue', 'text-white');
+                registerTab.classList.add('text-gray-600');
+                registerFields.classList.add('hidden');
+                buttonText.textContent = 'Войти';
+            } else {
+                registerTab.classList.add('custom-blue', 'text-white');
+                registerTab.classList.remove('text-gray-600');
+                loginTab.classList.remove('custom-blue', 'text-white');
+                loginTab.classList.add('text-gray-600');
+                registerFields.classList.remove('hidden');
+                buttonText.textContent = 'Создать аккаунт';
+            }
+        }
+
+        // Handle authentication
+        function handleAuth(event) {
+            event.preventDefault();
+            
+            // Show appropriate navigation based on user type
+            const driverNav = document.getElementById('driver-nav');
+            const clientNav = document.getElementById('client-nav');
+            const headerLoginBtn = document.getElementById('header-login-btn');
+            
+            if (currentUserType === 'client') {
+                driverNav.classList.add('hidden');
+                clientNav.classList.remove('hidden');
+                headerLoginBtn.classList.add('hidden');
+                showScreen('client-dashboard');
+                renderClientOrders();
+                updateAccountSwitcher('client');
+            } else {
+                clientNav.classList.add('hidden');
+                driverNav.classList.remove('hidden');
+                headerLoginBtn.classList.add('hidden');
+                showScreen('orders');
+                renderDriverOrders();
+                updateAccountSwitcher('driver');
+            }
+        }
+
+        // Update account switcher display
+        function updateAccountSwitcher(type) {
+            const switchDriverBtn = document.getElementById('switch-driver');
+            const switchClientBtn = document.getElementById('switch-client');
+            const currentAccountIcon = document.getElementById('current-account-icon');
+            const currentAccountType = document.getElementById('current-account-type');
+            
+            if (!switchDriverBtn || !switchClientBtn) return;
+            
+            if (type === 'driver') {
+                switchDriverBtn.classList.add('custom-blue', 'text-white');
+                switchDriverBtn.classList.remove('text-gray-600');
+                switchClientBtn.classList.remove('custom-blue', 'text-white');
+                switchClientBtn.classList.add('text-gray-600');
+                
+                if (currentAccountIcon) currentAccountIcon.textContent = '🚛';
+                if (currentAccountType) currentAccountType.textContent = 'Водитель';
+            } else {
+                switchClientBtn.classList.add('custom-blue', 'text-white');
+                switchClientBtn.classList.remove('text-gray-600');
+                switchDriverBtn.classList.remove('custom-blue', 'text-white');
+                switchDriverBtn.classList.add('text-gray-600');
+                
+                if (currentAccountIcon) currentAccountIcon.textContent = '📦';
+                if (currentAccountType) currentAccountType.textContent = 'Клиент';
+            }
+        }
+
+        // Get city name from value
+        function getCityName(cityValue) {
+            const cityNames = {
+                'almaty': 'Алматы',
+                'astana': 'Астана (Нур-Султан)',
+                'shymkent': 'Шымкент',
+                'aktau': 'Актау',
+                'aktobe': 'Актобе',
+                'atyrau': 'Атырау',
+                'karaganda': 'Караганда',
+                'kostanay': 'Костанай',
+                'kyzylorda': 'Кызылорда',
+                'oskemen': 'Усть-Каменогорск',
+                'pavlodar': 'Павлодар',
+                'petropavl': 'Петропавловск',
+                'semey': 'Семей',
+                'taldykorgan': 'Талдыкорган',
+                'taraz': 'Тараз',
+                'turkestan': 'Туркестан',
+                'uralsk': 'Уральск'
+            };
+            
+            return cityNames[cityValue] || cityValue;
+        }
+
+        // Get country flag from city
+        function getCountryFlag(cityValue) {
+            return '🇰🇿';
+        }
+
+        // Get country code from city
+        function getCountryCode(cityValue) {
+            return 'KZ';
+        }
+
+        // Format time ago
+        function timeAgo(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 60) return diffMins + 'мин назад';
+            if (diffHours < 24) return diffHours + 'ч назад';
+            return diffDays + 'д назад';
+        }
+
+        // Format date for display
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+            return `${date.getDate()} ${months[date.getMonth()]}`;
+        }
+
+        // Get approximate distance for routes
+        function getDistance(pickupCity, deliveryCity) {
+            const distances = {
+                'almaty-astana': '1200км',
+                'astana-almaty': '1200км',
+                'shymkent-karaganda': '850км',
+                'karaganda-shymkent': '850км',
+                'aktobe-atyrau': '450км',
+                'atyrau-aktobe': '450км',
+                'pavlodar-semey': '320км',
+                'semey-pavlodar': '320км',
+                'almaty-shymkent': '690км',
+                'shymkent-almaty': '690км'
+            };
+            
+            const key = pickupCity + '-' + deliveryCity;
+            return distances[key] || '~800км';
+        }
+
+        // Create request with address details
+        function createRequest(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const pickupCity = document.getElementById('pickup-city').value;
+            const deliveryCity = document.getElementById('delivery-city').value;
+            const pickupAddress = document.getElementById('pickup-address').value;
+            const deliveryAddress = document.getElementById('delivery-address').value;
+            
+            if (!pickupCity || pickupCity === 'Выберите город' || !deliveryCity || deliveryCity === 'Выберите город') {
+                alert('Пожалуйста, выберите города отправления и назначения');
+                return;
+            }
+            
+            if (!pickupAddress || !deliveryAddress) {
+                alert('Пожалуйста, введите точные адреса забора и доставки');
+                return;
+            }
+            
+            // Get all form fields
+            const vehicleType = document.getElementById('vehicle-type-select').value;
+            const cargoType = document.getElementById('cargo-type-select').value;
+            const volume = document.getElementById('volume-input').value;
+            const description = document.querySelector('textarea').value;
+            const pickupDate = document.querySelector('input[type="date"]').value;
+            const pickupTime = document.querySelector('input[type="time"]').value;
+            const budget = document.querySelector('input[placeholder*="стоимость"]').value;
+            const fragile = document.querySelector('input[type="checkbox"]').checked;
+            const helpNeeded = document.querySelectorAll('input[type="checkbox"]')[1].checked;
+            const contactName = document.querySelector('input[placeholder*="имя"]').value;
+            const contactPhone = document.querySelector('input[type="tel"]').value;
+            
+            // Validation
+            if (!vehicleType || !cargoType || cargoType === 'Выберите тип' || !volume || !pickupDate || !pickupTime || !contactName || !contactPhone) {
+                alert('Пожалуйста, заполните все обязательные поля');
+                return;
+            }
+            
+            // Create new order
+            const newOrder = {
+                id: Date.now(),
+                pickupCity: pickupCity,
+                pickupCityName: getCityName(pickupCity),
+                deliveryCity: deliveryCity,
+                deliveryCityName: getCityName(deliveryCity),
+                pickupAddress: pickupAddress,
+                deliveryAddress: deliveryAddress,
+                vehicleType: vehicleType,
+                cargoType: cargoType,
+                volume: volume,
+                description: description || 'Без дополнительного описания',
+                pickupDate: pickupDate,
+                pickupTime: pickupTime,
+                budget: budget || '',
+                fragile: fragile,
+                helpNeeded: helpNeeded,
+                contactName: contactName,
+                contactPhone: contactPhone,
+                status: 'active',
+                views: 0,
+                interested: 0,
+                createdBy: 'client',
+                createdAt: new Date(),
+                isInternational: false,
+                distance: getDistance(pickupCity, deliveryCity)
+            };
+            
+            // Add to global orders array at the beginning
+            globalOrders.unshift(newOrder);
+            
+            // Clear form and hide vehicle display
+            event.target.reset();
+            document.getElementById('vehicle-type-display').classList.add('hidden');
+            
+            // Show success message
+            alert('Заявка успешно создана и опубликована! 🎉\n\n' +
+                  'Маршрут: ' + newOrder.pickupCityName + ' → ' + newOrder.deliveryCityName + '\n' +
+                  'Груз: ' + newOrder.cargoType + ' (' + newOrder.volume + 'м³)\n\n' +
+                  'Водители теперь могут увидеть вашу заявку и связаться с вами.');
+            
+            // Refresh both client and driver views
+            renderClientOrders();
+            renderDriverOrders();
+            
+            // Go back to dashboard
+            showScreen('client-dashboard');
+        }
+
+        // Render client orders
+        function renderClientOrders() {
+            const container = document.getElementById('client-orders-container');
+            if (!container) return;
+            
+            // Clear existing orders
+            container.innerHTML = '';
+            
+            // Filter orders created by current client
+            const clientOrders = globalOrders.filter(order => order.createdBy === 'client');
+            
+            // Render each order
+            clientOrders.forEach(order => {
+                const orderElement = createClientOrderElement(order);
+                container.appendChild(orderElement);
+            });
+        }
+
+        // Render driver orders
+        function renderDriverOrders() {
+            const container = document.getElementById('driver-orders-container');
+            if (!container) return;
+            
+            // Clear existing orders
+            container.innerHTML = '';
+            
+            // Render each active order for drivers
+            globalOrders.forEach(order => {
+                if (order.status === 'active') {
+                    const orderElement = createDriverOrderElement(order);
+                    container.appendChild(orderElement);
+                }
+            });
+        }
+
+        // Create order element for client view
+        function createClientOrderElement(order) {
+            const orderDiv = document.createElement('div');
+            orderDiv.className = 'mobile-card hover-card';
+            
+            const statusColor = order.status === 'active' ? 'green' : 
+                               order.status === 'in-progress' ? 'yellow' : 'gray';
+            const statusText = order.status === 'active' ? 'Активна' : 
+                              order.status === 'in-progress' ? 'В процессе' : 'Завершена';
+            
+            const pickupFlag = getCountryFlag(order.pickupCity);
+            const deliveryFlag = getCountryFlag(order.deliveryCity);
+            
+            orderDiv.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-3 h-3 bg-${statusColor}-400 rounded-full"></div>
+                        <span class="font-medium text-${statusColor}-600">${statusText}</span>
+                    </div>
+                    <span class="mobile-caption text-gray-500">${timeAgo(order.createdAt)}</span>
+                </div>
+                <div class="mb-4">
+                    <div class="flex items-center justify-between text-gray-900 mb-2">
+                        <span class="font-medium">${pickupFlag} ${order.pickupCityName}</span>
+                        <span class="text-gray-400">→</span>
+                        <span class="font-medium">${deliveryFlag} ${order.deliveryCityName}</span>
+                    </div>
+                    <p class="mobile-caption text-gray-600">Забор: ${formatDate(order.pickupDate)}, ${order.pickupTime}</p>
+                </div>
+                ${order.vehicleType ? `
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-3 mb-4 flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            ${getVehicleTypeIcon(order.vehicleType)}
+                        </div>
+                        <div>
+                            <p class="mobile-caption text-blue-600">Требуемый транспорт:</p>
+                            <p class="font-semibold text-blue-900">${getVehicleTypeName(order.vehicleType)}</p>
+                        </div>
+                    </div>
+                ` : ''}
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-gray-50 rounded-lg p-3">
+                        <span class="mobile-caption text-gray-600">Груз:</span>
+                        <span class="font-medium block">${order.cargoType}</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-3">
+                        <span class="mobile-caption text-gray-600">Объем:</span>
+                        <span class="font-medium block">${order.volume}м³</span>
+                    </div>
+                </div>
+                ${order.status === 'active' ? `
+                    <div class="bg-blue-50 rounded-lg p-3 mb-4">
+                        <p class="mobile-caption text-blue-700 mb-1">👀 Просмотров: ${order.views}</p>
+                        <p class="mobile-caption text-blue-600">📞 Заинтересованных водителей: ${order.interested}</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button onclick="editOrder(${order.id})" class="flex-1 custom-blue text-white py-3 rounded-lg font-medium hover:custom-blue-hover transition-colors haptic">
+                            Редактировать
+                        </button>
+                        <button onclick="viewResponses(${order.id})" class="flex-1 bg-white border border-gray-200 text-gray-900 py-3 rounded-lg font-medium hover:bg-gray-50 transition-colors haptic">
+                            Отклики
+                        </button>
+                    </div>
+                ` : order.status === 'in-progress' ? `
+                    <div class="bg-green-50 rounded-lg p-3 mb-4">
+                        <p class="mobile-caption text-green-700 mb-1">🚛 Водитель: ${order.assignedDriver}</p>
+                        <p class="mobile-caption text-green-600">📱 ${order.driverPhone}</p>
+                    </div>
+                    <button onclick="trackOrder(${order.id})" class="w-full bg-green-600 text-white mobile-button hover:bg-green-700 transition-colors haptic">
+                        Отследить груз
+                    </button>
+                ` : ''}
+            `;
+            
+            return orderDiv;
+        }
+
+        // Create order element for driver view
+        function createDriverOrderElement(order) {
+            const orderDiv = document.createElement('div');
+            orderDiv.className = 'mobile-card hover-card haptic';
+            orderDiv.onclick = () => showOrderDetails(order.id);
+            
+            const pickupFlag = getCountryFlag(order.pickupCity);
+            const deliveryFlag = getCountryFlag(order.deliveryCity);
+            
+            // Check if contact is unlocked
+            const isUnlocked = unlockedContacts.some(contact => contact.orderId === order.id);
+            
+            orderDiv.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center space-x-2">
+                        <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                        <span class="font-medium text-green-600">Доступно</span>
+                    </div>
+                    <span class="mobile-caption text-gray-500">${timeAgo(order.createdAt)}</span>
+                </div>
+                <div class="mb-4">
+                    <div class="flex items-center justify-between text-gray-900 mb-2">
+                        <span class="font-medium">${pickupFlag} ${order.pickupCityName}</span>
+                        <span class="text-gray-400">→</span>
+                        <span class="font-medium">${deliveryFlag} ${order.deliveryCityName}</span>
+                    </div>
+                    <p class="mobile-caption text-gray-600">Забор: ${formatDate(order.pickupDate)}, ${order.pickupTime}</p>
+                </div>
+                ${order.vehicleType ? `
+                    <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-3 mb-4 flex items-center space-x-3">
+                        <div class="flex-shrink-0">
+                            ${getVehicleTypeIcon(order.vehicleType)}
+                        </div>
+                        <div>
+                            <p class="mobile-caption text-blue-600">Требуемый транспорт:</p>
+                            <p class="font-semibold text-blue-900">${getVehicleTypeName(order.vehicleType)}</p>
+                        </div>
+                    </div>
+                ` : ''}
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <div class="bg-gray-50 rounded-lg p-3">
+                        <span class="mobile-caption text-gray-600">Груз:</span>
+                        <span class="font-medium block">${order.cargoType}</span>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-3">
+                        <span class="mobile-caption text-gray-600">Объем:</span>
+                        <span class="font-medium block">${order.volume}м³</span>
+                    </div>
+                </div>
+                <div class="bg-blue-50 rounded-lg p-3 mb-4">
+                    <p class="mobile-caption text-blue-700 mb-1">Забор: ${formatDate(order.pickupDate)}, ${order.pickupTime}</p>
+                    ${order.budget ? `<p class="mobile-caption text-blue-600">💰 Бюджет: ${parseInt(order.budget).toLocaleString()} ₸</p>` : ''}
+                    ${isUnlocked ? `
+                        <p class="mobile-caption text-green-600 mb-1">✅ Контакт разблокирован</p>
+                        <p class="mobile-caption text-green-700">📞 ${order.contactName}: ${order.contactPhone}</p>
+                    ` : `
+                        <p class="mobile-caption text-gray-500">🔒 Контакт заблокирован</p>
+                    `}
+                </div>
+                ${isUnlocked ? `
+                    <div class="flex space-x-3">
+                        <button onclick="callClient(event, '${order.contactPhone}')" class="flex-1 bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition-colors haptic">
+                            📞 Позвонить
+                        </button>
+                        <button onclick="showOrderDetails(${order.id})" class="flex-1 custom-blue text-white py-3 rounded-lg font-medium hover:custom-blue-hover transition-colors haptic">
+                            Подробнее
+                        </button>
+                    </div>
+                ` : `
+                    <button onclick="showOrderDetails(${order.id})" class="w-full custom-blue text-white mobile-button hover:custom-blue-hover transition-colors">
+                        Подробнее
+                    </button>
+                `}
+            `;
+            
+            return orderDiv;
+        }
+
+        // Show order details
+        function showOrderDetails(orderId) {
+            const order = globalOrders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            // Update order details screen
+            updateOrderDetailsScreen(order);
+            showScreen('order-details');
+            
+            // Increment views if not already viewed by this driver
+            if (!order.viewedBy) order.viewedBy = [];
+            if (!order.viewedBy.includes('current-driver')) {
+                order.views++;
+                order.viewedBy.push('current-driver');
+                renderClientOrders();
+            }
+        }
+
+        // Update order details screen with specific order data
+        function updateOrderDetailsScreen(order) {
+            const container = document.getElementById('order-details-container');
+            if (!container) return;
+            
+            const isUnlocked = unlockedContacts.some(contact => contact.orderId === order.id);
+            const pickupFlag = getCountryFlag(order.pickupCity);
+            const deliveryFlag = getCountryFlag(order.deliveryCity);
+            
+            container.innerHTML = `
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="mobile-title text-gray-900">Детали перевозки</h2>
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+                            <span class="mobile-caption font-medium text-green-600">Доступно</span>
+                        </div>
+                    </div>
+                    <span class="mobile-caption text-gray-500">Заказ №${order.id}</span>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">Маршрут</h3>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center space-x-3 mb-3">
+                                <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Забор: ${pickupFlag} ${order.pickupCityName}</p>
+                                    <p class="mobile-caption text-gray-600">${formatDate(order.pickupDate)} в ${order.pickupTime}</p>
+                                    <p class="mobile-caption text-blue-600">${order.pickupAddress}</p>
+                                </div>
+                            </div>
+                            <div class="border-l-2 border-gray-300 ml-1.5 h-6"></div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                                <div>
+                                    <p class="font-medium text-gray-900">Доставка: ${deliveryFlag} ${order.deliveryCityName}</p>
+                                    <p class="mobile-caption text-gray-600">Ожидается: ${formatDate(order.pickupDate)}</p>
+                                    <p class="mobile-caption text-blue-600">${order.deliveryAddress}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    ${order.vehicleType ? `
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-3">Требуемый транспорт</h3>
+                            <div class="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-4 flex items-center space-x-4">
+                                <div class="flex-shrink-0">
+                                    ${getVehicleTypeIcon(order.vehicleType)}
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-blue-900 text-lg">${getVehicleTypeName(order.vehicleType)}</p>
+                                    /* <p class="mobile-caption text-blue-600">Тип транспорта указан клиентом</p> */
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">Детали груза</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="mobile-caption text-gray-600 mb-1">Тип</p>
+                                <p class="font-medium text-gray-900">${order.cargoType}</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="mobile-caption text-gray-600 mb-1">Объем</p>
+                                <p class="font-medium text-gray-900">${order.volume} м³</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="mobile-caption text-gray-600 mb-1">Расстояние</p>
+                                <p class="font-medium text-gray-900">${order.distance}</p>
+                            </div>
+                        </div>
+                        ${order.fragile || order.helpNeeded ? `
+                            <div class="mt-3 p-3 bg-yellow-50 rounded-lg">
+                                <p class="mobile-caption text-yellow-700 font-medium mb-1">⚠️ Особые требования:</p>
+                                ${order.fragile ? '<p class="mobile-caption text-yellow-600">• Хрупкий груз</p>' : ''}
+                                ${order.helpNeeded ? '<p class="mobile-caption text-yellow-600">• Требуется помощь с погрузкой/разгрузкой</p>' : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-gray-900 mb-3">Описание</h3>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <p class="text-gray-700">${order.description}</p>
+                        </div>
+                    </div>
+
+                    ${order.budget ? `
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-3">Бюджет</h3>
+                            <div class="bg-green-50 rounded-lg p-4">
+                                <p class="text-2xl font-bold text-green-700">${parseInt(order.budget).toLocaleString()} ₸</p>
+                                <p class="mobile-caption text-green-600">Предложенная клиентом стоимость</p>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="border-t border-gray-200 pt-6">
+                        ${isUnlocked ? `
+                            <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                                <div class="flex items-center space-x-2 mb-3">
+                                    <span class="text-green-600">✅</span>
+                                    <h4 class="font-medium text-green-800">Контакт разблокирован</h4>
+                                </div>
+                                <div class="space-y-2">
+                                    <p class="font-medium text-gray-900">📞 ${order.contactName}</p>
+                                    <p class="text-gray-700">${order.contactPhone}</p>
+                                    <p class="mobile-caption text-gray-600">Можете связаться с клиентом</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <button onclick="callClient(event, '${order.contactPhone}')" class="flex-1 bg-green-600 text-white mobile-button hover:bg-green-700 transition-colors haptic">
+                                    📞 Позвонить клиенту
+                                </button>
+                                <button onclick="markInterested(${order.id})" class="flex-1 custom-blue text-white mobile-button hover:custom-blue-hover transition-colors haptic">
+                                    ✋ Заинтересован
+                                </button>
+                            </div>
+                        ` : `
+                            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                                <div class="flex items-center space-x-2 mb-2">
+                                    <span class="text-yellow-600">🔒</span>
+                                    <h4 class="font-medium text-yellow-800">Контакт заблокирован</h4>
+                                </div>
+                                <p class="mobile-caption text-yellow-700">Разблокируйте контактные данные клиента</p>
+                                <div class="mt-3 p-3 bg-white rounded-lg">
+                                    <p class="mobile-caption text-gray-600 mb-1">Баланс кошелька:</p>
+                                    <p class="font-bold text-gray-900">${driverBalance.toLocaleString()} ₸</p>
+                                </div>
+                            </div>
+                            
+                            <button onclick="showPayment(${order.id})" class="w-full custom-blue text-white mobile-button hover:custom-blue-hover transition-colors haptic">
+                                Разблокировать контакты - 2000 ₸
+                            </button>
+                        `}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Show payment screen
+        function showPayment(orderId) {
+            window.currentOrderId = orderId;
+            showScreen('payment');
+        }
+
+        // Select payment method
+        function selectPayment(method) {
+            document.querySelectorAll('input[name="payment"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.querySelector(`input[value="${method}"]`).checked = true;
+        }
+
+        // Process payment
+        function processPayment() {
+            const selectedPayment = document.querySelector('input[name="payment"]:checked');
+            if (!selectedPayment) {
+                alert('Пожалуйста, выберите способ оплаты');
+                return;
+            }
+            
+            const orderId = window.currentOrderId;
+            const order = globalOrders.find(o => o.id === orderId);
+            
+            if (!order) {
+                alert('Заказ не найден');
+                return;
+            }
+            
+            // Check balance for wallet payment
+            if (selectedPayment.value === 'wallet' && driverBalance < 2000) {
+                alert('Недостаточно средств на кошельке. Пожалуйста, пополните баланс или выберите другой способ оплаты.');
+                return;
+            }
+            
+            // Process payment
+            if (selectedPayment.value === 'wallet') {
+                driverBalance -= 2000;
+            }
+            
+            // Add to unlocked contacts
+            const unlockedContact = {
+                orderId: orderId,
+                contactName: order.contactName,
+                contactPhone: order.contactPhone,
+                orderDetails: `${order.cargoType} (${order.pickupCityName} → ${order.deliveryCityName})`,
+                unlockedAt: new Date(),
+                cost: 2000
+            };
+            
+            unlockedContacts.push(unlockedContact);
+            
+            // Update driver balance display
+            updateDriverBalance();
+            
+            // Show success message
+            alert('Платеж успешно обработан! 💳✅\n\n' +
+                  'Контактные данные разблокированы:\n' +
+                  '📞 ' + order.contactName + '\n' +
+                  '📱 ' + order.contactPhone + '\n\n' +
+                  'Теперь вы можете связаться с клиентом!');
+            
+            // Go back to order details to show unlocked contact
+            showOrderDetails(orderId);
+        }
+
+        // Call client function
+        function callClient(event, phoneNumber) {
+            event.stopPropagation();
+            alert('Звонок клиенту... 📞\n\n' +
+                  'Номер: ' + phoneNumber + '\n\n' +
+                  'В реальном приложении здесь будет инициирован звонок через системный телефон.');
+        }
+
+        // Mark as interested
+        function markInterested(orderId) {
+            const order = globalOrders.find(o => o.id === orderId);
+            if (order) {
+                order.interested++;
+                alert('Вы отметили заинтересованность в этом заказе! 👍\n\n' +
+                      'Клиент увидит, что вы заинтересованы в перевозке. ' +
+                      'Рекомендуем связаться с клиентом как можно скорее.');
+                
+                renderClientOrders();
+            }
+        }
+
+        // Update driver balance display
+        function updateDriverBalance() {
+            const balanceElements = document.querySelectorAll('.text-2xl.font-bold.text-green-700');
+            balanceElements.forEach(element => {
+                if (element.textContent.includes('₸')) {
+                    element.textContent = driverBalance.toLocaleString() + ' ₸';
+                }
+            });
+        }
+
+        // Show package deals
+        function showPackages() {
+            alert('Пакетные предложения: 5 разблокировок за 8000 ₸ (экономия 2000 ₸!) или Месячная подписка за 20000 ₸ (Безлимитные разблокировки)');
+        }
+
+        // Order management functions
+        function editOrder(orderId) {
+            alert('Функция редактирования заказа будет доступна в следующем обновлении');
+        }
+
+        function viewResponses(orderId) {
+            const order = globalOrders.find(o => o.id === orderId);
+            if (order) {
+                alert(`Отклики на заказ "${order.cargoType}" (${order.pickupCityName} → ${order.deliveryCityName}):\n\n` +
+                      `📞 ${order.interested} водителей заинтересованы\n` +
+                      `👀 ${order.views} просмотров\n\n` +
+                      'Детальный просмотр откликов будет доступен в следующем обновлении');
+            }
+        }
+
+        function trackOrder(orderId) {
+            const order = globalOrders.find(o => o.id === orderId);
+            if (order) {
+                alert(`Отслеживание груза:\n\n` +
+                      `📦 ${order.cargoType}\n` +
+                      `🚛 Водитель: ${order.assignedDriver}\n` +
+                      `📱 Телефон: ${order.driverPhone}\n\n` +
+                      `Статус: Груз в пути\n` +
+                      `Местоположение: В дороге между ${order.pickupCityName} и ${order.deliveryCityName}\n\n` +
+                      'Детальное отслеживание с GPS будет доступно в следующем обновлении');
+            }
+        }
+
+        // Profile editing functions
+        function enableProfileEdit() {
+            const viewMode = document.getElementById('profile-view-mode');
+            const editMode = document.getElementById('profile-edit-mode');
+            const nameElement = document.getElementById('profile-name');
+            const phoneElement = document.getElementById('profile-phone');
+            const editNameInput = document.getElementById('edit-name');
+            const editPhoneInput = document.getElementById('edit-phone');
+            
+            const currentName = nameElement.textContent;
+            const currentPhone = phoneElement.textContent;
+            
+            editNameInput.value = currentName;
+            editPhoneInput.value = currentPhone;
+            
+            viewMode.classList.add('hidden');
+            editMode.classList.remove('hidden');
+        }
+
+        function cancelProfileEdit() {
+            const viewMode = document.getElementById('profile-view-mode');
+            const editMode = document.getElementById('profile-edit-mode');
+            
+            editMode.classList.add('hidden');
+            viewMode.classList.remove('hidden');
+        }
+
+        function saveProfile(event) {
+            event.preventDefault();
+            
+            const editNameInput = document.getElementById('edit-name');
+            const editPhoneInput = document.getElementById('edit-phone');
+            const nameElement = document.getElementById('profile-name');
+            const phoneElement = document.getElementById('profile-phone');
+            
+            const newName = editNameInput.value.trim();
+            const newPhone = editPhoneInput.value.trim();
+            
+            if (!newName) {
+                alert('Пожалуйста, введите ФИО');
+                return;
+            }
+            
+            if (!newPhone) {
+                alert('Пожалуйста, введите номер телефона');
+                return;
+            }
+            
+            const phoneRegex = /^\+7\s?\(\d{3}\)\s?\d{3}-?\d{2}-?\d{2}$/;
+            if (!phoneRegex.test(newPhone) && !newPhone.startsWith('+7')) {
+                alert('Пожалуйста, введите корректный номер телефона в формате +7 (777) 123-4567');
+                return;
+            }
+            
+            nameElement.textContent = newName;
+            phoneElement.textContent = newPhone;
+            
+            cancelProfileEdit();
+            
+            alert('Профиль успешно обновлен! ✅\n\n' +
+                  'ФИО: ' + newName + '\n' +
+                  'Телефон: ' + newPhone);
+        }
+
+        // Switch account type
+        function switchAccountType(type) {
+            const driverNav = document.getElementById('driver-nav');
+            const clientNav = document.getElementById('client-nav');
+            const switchDriverBtn = document.getElementById('switch-driver');
+            const switchClientBtn = document.getElementById('switch-client');
+            const currentAccountIcon = document.getElementById('current-account-icon');
+            const currentAccountType = document.getElementById('current-account-type');
+            
+            currentUserType = type;
+            
+            if (type === 'driver') {
+                clientNav.classList.add('hidden');
+                driverNav.classList.remove('hidden');
+                
+                switchDriverBtn.classList.add('custom-blue', 'text-white');
+                switchDriverBtn.classList.remove('text-gray-600');
+                switchClientBtn.classList.remove('custom-blue', 'text-white');
+                switchClientBtn.classList.add('text-gray-600');
+                
+                currentAccountIcon.textContent = '🚛';
+                currentAccountType.textContent = 'Водитель';
+                
+                showScreen('orders');
+                renderDriverOrders();
+                
+                setTimeout(() => {
+                    alert('Переключено на режим водителя! 🚛\n\nТеперь вы можете просматривать доступные заказы и разблокировать контакты клиентов.');
+                }, 300);
+                
+            } else {
+                driverNav.classList.add('hidden');
+                clientNav.classList.remove('hidden');
+                
+                switchClientBtn.classList.add('custom-blue', 'text-white');
+                switchClientBtn.classList.remove('text-gray-600');
+                switchDriverBtn.classList.remove('custom-blue', 'text-white');
+                switchDriverBtn.classList.add('text-gray-600');
+                
+                currentAccountIcon.textContent = '📦';
+                currentAccountType.textContent = 'Клиент';
+                
+                showScreen('client-dashboard');
+                renderClientOrders();
+                
+                setTimeout(() => {
+                    alert('Переключено на режим клиента! 📦\n\nТеперь вы можете создавать заявки на перевозку и управлять ими.');
+                }, 300);
+            }
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            showScreen('user-type');
+            renderClientOrders();
+            renderDriverOrders();
+        });
+
+        const PRIVACY_POLICY_TEXT = `Политика конфиденциальности
+
+Настоящая Политика конфиденциальности персональных данных (далее – Политика конфиденциальности) действует в отношении всей информации, которую мобильное приложение, расположенное на платформах Google Play I App Store, может получить о Пользователе во время использования мобильного приложения, а также сайта.
+Политика конфиденциальности для мобильных приложений предоставляется и обслуживается Google Play I App Store (далее — «Компания»), являющейся разработчиком мобильных приложений на вышеуказанной платформе.
+Если Вы (далее — «Пользователь») установите и будете использовать мобильное приложение на платформе Google Play I App Store (далее — «Приложение»), мы запросим у Вас информацию, необходимую и достаточную для оперативной и корректной работы Приложения.
+Компания уважает конфиденциальность предоставленной Вами информации и обязуется защищать ее в соответствии с нижеприведенными положениями, требованиями международных стандартов и законодательства Республики Казахстан.
+Перед тем как установить и начать использование Приложения, убедительная просьба внимательно ознакомиться с настоящей Политикой конфиденциальности и правилами пользования Приложением, чтобы понять наши правила и практику в отношении информации пользователей и то, как мы будем ее собирать и использовать.
+Уважаемый Пользователь, обращаем Ваше внимание! Принятие Вами Политики конфиденциальности означает, что Вы (Пользователь):
+соглашаетесь с условиями сбора персональных данных и иной, указанной ниже информации, даете полное и безусловное согласие на обработку информации, в том числе на трансграничную передачу Ваших персональных данных, соглашаетесь и обязуетесь соблюдать условия настоящей Политики конфиденциальности.
+1. Общие положения
+1.1 Политика конфиденциальности (далее — «Политика»), применяемая при использовании Приложения распространяется на отношения Компании и физического лица, являющегося Пользователем Приложения, действует в отношении информации, которую Компания может получить о Пользователе и от Пользователя при регистрации и во время использования им данного Приложения.
+1.2 Загрузка и использование Приложения означает безоговорочное согласие Пользователя с положениями политики конфиденциальности и указанными в ней условиями сбора и обработки информации.
+1.3 В целях настоящей Политики под персональной информацией Пользователя понимаются:
+1.3.1 Персональная информация, которую Пользователь предоставляет о себе самостоятельно в процессе использования функциональных сервисов Приложения.
+Обязательная, для предоставления функциональных сервисов, информация выделена специальными полями, подлежащих заполнению Пользователем при регистрации (создании учетной записи).
+В частности, к данным сведениям относятся: имя, фамилия, отчество, электронная почта, ИИН, адрес проживания и номер телефона Пользователя.
+При получении согласия Пользователя, Приложение собирает данные о геолокации Пользователя, получает доступ к галерее фотографий и камере Пользователя.
+Иная информация предоставляется Пользователем по его усмотрению.
+1.3.2 Данные, которые автоматически передаются сервисам Приложения в процессе их использования с помощью установленного на устройстве Пользователя программного обеспечения. В том числе технические характеристики оборудования и программного обеспечения, используемых Пользователем, дата и время доступа к сервисам и любая другая информация, необходимая для корректной работы Приложения и обеспечения выполнения всех запросов Пользователя.
+1.3.3 Иная информация о Пользователе, обработка которой предусмотрена Пользовательским соглашением.
+1.4 Под обработкой персональных данных понимаются действия (операции) с персональными данными, включая сбор, систематизацию, накопление, хранение, уточнение (обновление, изменение), использование.
+Персональные данные обрабатываются автоматизированным способом, с использованием передачи по сети Интернет, смешанными методами обработки.
+1.5 Настоящая Политика применяется только к мобильному приложению Gnext Logistics. Компания не контролирует и не несет ответственности за иные мобильные приложения и сайты третьих лиц, на которые Пользователь может самостоятельно перейти по ссылкам, доступным и связанным с приложением Gnext Logistics.
+1.6 Регистрируясь в Приложении, Пользователь добровольно и в своих интересах предоставляет свои персональные данные и иную информацию, соглашаясь тем самым с Правилами пользования указанным Приложением и условиями конфиденциальности персональных данных.
+Предоставленные персональные данные могут быть изменены (обновлены, дополнены) Пользователем самостоятельно по своему желанию.
+1.7 Компания, по общему правилу, не проверяет достоверность персональной информации, предоставляемой Пользователем, и не осуществляет контроль за его дееспособностью.
+Однако Компания исходит из того, что Пользователь предоставляет достоверную и достаточную персональную информацию по предлагаемым в Приложении вопросам, и, что Пользователь поддерживает эту информацию в актуальном состоянии.
+1.8 Компания принимает необходимые организационные и технические меры для защиты персональной и иной информации Пользователя от неправомерного, несанкционированного или случайного доступа, нецелевого использования, уничтожения, изменения, блокирования, копирования, распространения, а также от иных неправомерных действий третьих лиц.
+2. Информация, которую Мы собираем
+2.1 Мы собираем информацию о пользователях нашего Приложения автоматически при использовании Приложения.
+2.1.1 При загрузке, регистрации или использовании данного Приложения, Пользователь предоставляет определенную запрашиваемую информацию, которая может включать в себя имя, номер мобильного телефона, адрес электронной почты или другую контактную информацию (далее — «личные данные»).
+2.1.2 Мы также собираем любую информацию, которую Пользователь предоставляет при заполнении любых полей в Приложении, сообщениях о проблемах функционирования и использования сервисов Приложения.
+2.1.3 В рамках функциональных сервисов Приложения Пользователь может выставлять оценки, оставлять комментарии, создавать обращения, предоставлять информацию, подлежащую опубликованию или отображению («Сообщение») для ограниченного круга или всех пользователей Приложения.
+3. Как Мы собираем информацию
+3.1 При загрузке, доступе и использовании Приложения для сбора определенного вида (типа) информации используется технология автоматического сбора информации и отслеживания, в частности для сбора следующих сведений:
+3.1.1 Детали использования, включая данные о входе и использовании других информационных ресурсов, с которыми Пользователь связан, к которым Пользователь имеет доступ и использует в Приложении.
+3.1.2 Информация об устройстве, модель телефона, Device Id, операционная система и номер телефона устройства и т. д.
+Если Вы не хотите, чтобы мы собирали любую из приведенной выше информации, не загружайте и не используйте данное Приложение. Все материалы, уже собранные Приложением во время использования Пользователем Приложения, хранятся в базе данных Приложения в соответствии с требованиями международных стандартов и законодательством Республики Казахстан.
+3.2 Пользователь может отключить функцию предоставления информации о местоположении через настройки своего устройства, хотя это может ограничить возможности Приложения.
+3.3 Мы также можем использовать счетчик, который позволяют нам считать пользователей, посетивших каждый сервис, а также для других связанных статистических приложений (например, запись популярности определенного контента приложения и проверки системы и целостности сервера).
+4. Цели обработки персональной информации пользователей
+4.1 Приложение собирает и хранит персональную информацию, которая необходима для обеспечения корректного и оперативного функционирования Приложения и/или исполнения соглашений с Пользователем.
+4.2 Персональную информацию (данные) Пользователя Приложение обрабатывает в следующих целях:
+4.2.1 Персональные данные используются для предоставления пользователю информации по различным сервисам в приложении.
+4.2.2 Установления с Пользователем обратной связи, включая направление уведомлений, запросов, касающихся использования Приложения, изменения функциональных возможностей Приложения, появлении доступных обновлений Приложения, изменениях в любых продуктах или услугах, которые мы предлагаем или предоставляем и т.д.
+4.2.3 Определение места нахождения Пользователя нужно для предоставления корректных данных по сервисам.
+4.2.4 Подтверждения достоверности и полноты персональных данных, предоставленных Пользователем.
+4.2.5 Предоставления Пользователю клиентской и технической поддержки при возникновении проблем, связанных с использованием Приложения.
+5. Доступ и исправление Вашей личной информации (персональных данных)
+5.1 Пользователь может просматривать и изменять личную информацию, войдя в Приложение и\\или на странице личного профиля.
+5.2 Компания в праве добавить Пользователя в черный список на определённый срок, если Пользователем был не соблюден любой из пунктов пользовательского соглашения Приложения или в случае использования Приложения с нарушением норм законодательства Республики Казахстан.
+5.3 Удаление Пользователем своей учетной записи не влечет за собой удаление обращений данного Пользователя, а также отзывов или комментариев, сделанных Пользователем в приложении. Все данные, собранные Приложением во время регистрации и использования Пользователем Приложения, включая персональные данные Пользователя, обращения, отзывы, комментарии, переданные мультимедийные файлы, хранятся в базе данных Приложения в соответствии с требованиями международных стандартов и законодательством Республики Казахстан и могут быть удалены только Компанией по заявлению Пользователя.
+6. Безопасность данных
+6.1 Компания принимает необходимые и достаточные организационные и технические меры, направленные на обеспечение безопасности личной информации пользователей от случайной потери, несанкционированного доступа, использования, изменения и раскрытия информации.
+6.2 Информация, которая предоставляется пользователями Приложения, хранится на защищенных серверах.
+6.3 Безопасность и защита информации Пользователя также зависит от Вас. Доступ к Приложению не защищен паролем, поэтому настоятельно рекомендуется убедиться, что Ваше мобильное устройство само по себе правильно защищено паролем, технологией распознавания отпечатков пальцев или другими технологиями безопасности, и находится под Вашим контролем.
+Компания также не несет ответственности за действие пользователей, направленных на обход каких-либо настроек конфиденциальности и\\или нарушение мер безопасности, которые Мы предлагаем соблюдать.
+7. Изменения в нашей политике конфиденциальности
+7.1 Компания оставляет за собой право изменять настоящую Политику конфиденциальности в любое время и без предварительного предупреждения и согласия Пользователя.
+7.2 Дата последнего изменения Политики конфиденциальности, указывается в верхней части страницы. Пользователь несет ответственность за периодическое посещение этой страницы Политики конфиденциальности для проверки на наличие каких-либо изменений и\\или ознакомления с ними.
+7.3 Дальнейшее использование Пользователем Приложения, после внесения изменений в Политику конфиденциальности, считается безусловным принятием Пользователем этих изменений.
+В связи с чем, пожалуйста, проверяйте периодически Приложение на наличие обновлений в Политике конфиденциальности.
+В случае несогласия с изменениями условий сбора, обработки и использования персональной и иной информации, Пользователь вправе в одностороннем порядке прекратить использование Приложения и удалить Приложение с устройства.
+Настоящая Политика конфиденциальности составлена на русском языке и, в некоторых случаях, может быть предоставлена для ознакомления на английском языке.
+В случае расхождения русскоязычной версии и версии на английском языке, применяются положения русскоязычной версии Политики конфиденциальности.
+8. Реализованные проекты на базе платформы Flutter
+На базе платформы Google Play I App Store были реализованы и опубликованы следующие приложения:
+Stroy messenger
+Данная политика конфиденциальности распространяется на все выше указанные мобильные приложения.
+9. Контактная информация
+В случае возникновения вопросов, связанных с настоящей политикой конфиденциальности и\\или функционированием Приложения, пожалуйста, свяжитесь с нами по электронной почте: zholdybek.mukhtarkhan@mail.ru
+Юридический адрес: Казахстан, Алматы, МИКРОРАЙОН АЙНАБУЛАК, дом 53, кв/офис 6
+Тел: +7 707 592 66 91
+Принятие Вами Политики конфиденциальности означает, что Вы соглашаетесь с условиями сбора персональных данных и иной личной информацией, даете полное и безусловное согласие на обработку персональных данных и иной личной информации, в том числе на трансграничную передачу Ваших персональных данных.
+Загрузка, регистрация и использование мобильного приложения в любой его части означает Ваше безоговорочное согласие с условиями и правилами, изложенными в настоящей Политики Конфиденциальности.
+Уважаемый Пользователь, Если Вы не согласны с условиями Политики конфиденциальности, нашими правилами и практикой, пожалуйста, не загружайте, не регистрируйтесь или не используйте данное Приложение и\\или удалите его с Вашего мобильного устройства.`;
+
+        const TERMS_OF_USE_TEXT = `Условия использования
+
+Настоящие Условия использования (далее — «Условия») регулируют порядок доступа и использования мобильного приложения Gnext Logistics, размещенного на платформах Google Play и App Store (далее — «Приложение»), а также связанных веб-страниц/сайта.
+
+Устанавливая, регистрируясь и/или используя Приложение, вы подтверждаете, что ознакомились с настоящими Условиями и соглашаетесь соблюдать их. Если вы не согласны с Условиями, пожалуйста, не используйте Приложение и удалите его со своего устройства.
+
+1. Термины и общие положения
+1.1. «Компания» — разработчик и правообладатель Приложения.
+1.2. «Пользователь» — физическое лицо, использующее Приложение.
+1.3. Компания может обновлять Приложение и/или изменять функциональность без предварительного уведомления.
+
+2. Регистрация и учетная запись
+2.1. Для доступа к отдельным функциям может потребоваться регистрация.
+2.2. Пользователь обязуется предоставлять достоверные сведения и поддерживать их актуальность.
+2.3. Пользователь несет ответственность за действия, совершенные в его учетной записи.
+
+3. Правила использования
+3.1. Запрещается использовать Приложение для действий, нарушающих законодательство Республики Казахстан.
+3.2. Запрещается:
+ - пытаться получить несанкционированный доступ к данным/аккаунтам других пользователей;
+ - вмешиваться в работу Приложения, серверов или сетей;
+ - использовать автоматизированные средства (ботов) для злоупотребления функциональностью;
+ - распространять ложную информацию, вводящую в заблуждение.
+
+4. Контент и заявки
+4.1. Пользователь несет ответственность за содержание данных, которые он публикует/передает через Приложение (включая описания, адреса, телефоны, файлы и т.д.).
+4.2. Компания вправе удалять/ограничивать доступ к контенту, который нарушает настоящие Условия или закон.
+
+5. Платежи и доступ к контактам
+5.1. Отдельные функции могут быть платными (например, разблокировка контактов).
+5.2. Условия оплаты, стоимость и порядок предоставления доступа могут изменяться.
+5.3. Вопросы по оплате и ошибочным списаниям рассматриваются в индивидуальном порядке через контакты поддержки.
+
+6. Ограничение ответственности
+6.1. Приложение предоставляется «как есть». Компания не гарантирует бесперебойную и безошибочную работу.
+6.2. Компания не несет ответственности за действия третьих лиц, включая пользователей, перевозчиков и заказчиков, а также за последствия взаимодействия между пользователями.
+
+7. Персональные данные
+7.1. Обработка персональных данных осуществляется в соответствии с Политикой конфиденциальности.
+
+8. Изменения условий
+8.1. Компания вправе изменять настоящие Условия в любое время. Продолжение использования Приложения после изменений означает согласие Пользователя с новой редакцией.
+
+9. Контактная информация
+По вопросам работы Приложения и настоящих Условий вы можете связаться с нами:
+Email: zholdybek.mukhtarkhan@mail.ru
+Юридический адрес: Казахстан, Алматы, МИКРОРАЙОН АЙНАБУЛАК, дом 53, кв/офис 6
+Тел: +7 707 592 66 91`;
+
+        function openLegalModal(type) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('legal-modal-title');
+            const body = document.getElementById('legal-modal-body');
+
+            if (type === 'privacy') {
+                title.textContent = 'Политика конфиденциальности';
+                body.textContent = PRIVACY_POLICY_TEXT;
+            } else {
+                title.textContent = 'Условия использования';
+                body.textContent = TERMS_OF_USE_TEXT;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLegalModal();
+        });
+
+        // Prevent zoom on input focus (iOS Safari)
+        document.addEventListener('touchstart', function() {}, true);
+        
+        // Handle viewport changes
+        function handleViewportChange() {
+            const vh = window.innerHeight * 0.01;
+            document.documentElement.style.setProperty('--vh', `${vh}px`);
+        }
+
+        window.addEventListener('resize', handleViewportChange);
+        window.addEventListener('orientationchange', handleViewportChange);
+        handleViewportChange();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c8acb3301a3fd22',t:'MTc3MDIxNDY2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
